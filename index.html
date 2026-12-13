@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Financeiro — Stocka</title>
+  <meta name="description" content="Dashboard Financeiro do Stocka: faturamento, despesas, lucro, fluxo financeiro e contas da empresa em uma única tela.">
+  <meta name="theme-color" content="#0a2227">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-ink-950 font-sans text-white antialiased">
+
+  <!-- Sprite de ícones (local, sem dependências externas) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/> <rect width="7" height="5" x="14" y="3" rx="1"/> <rect width="7" height="9" x="14" y="12" rx="1"/> <rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-bot-message-square" viewBox="0 0 24 24"><path d="M12 6V2H8"/> <path d="M15 11v2"/> <path d="M2 12h2"/> <path d="M20 12h2"/> <path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/> <path d="M9 11v2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/> <path d="M12 22V12"/> <polyline points="3.29 7 12 12 20.71 7"/> <path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/> <path d="M4 7h16"/> <path d="m16 21 4-4-4-4"/> <path d="M20 17H4"/></symbol>
+    <symbol id="i-contact" viewBox="0 0 24 24"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></symbol>
+    <symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/> <circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M9 3v18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/> <path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6"/> <path d="m22 17-8.5-8.5-5 5L2 7"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/> <circle cx="12" cy="12" r="2"/> <path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-circle-dollar-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/> <path d="M12 18V6"/></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"/> <path d="m7 16.5-4.74-2.85"/> <path d="m7 16.5 5-3"/> <path d="M7 16.5v5.17"/> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"/> <path d="m17 16.5-5-3"/> <path d="m17 16.5 4.74-2.85"/> <path d="M17 16.5v5.17"/> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"/> <path d="M12 8 7.26 5.15"/> <path d="m12 8 4.74-2.85"/> <path d="M12 13.5V8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/> <path d="M20.7 3.3 9.34 14.66"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/> <path d="M7 17 17 7"/></symbol>
+    <symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17"/> <path d="M17 17H7V7"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  </svg>
+
+  <div id="app" class="flex min-h-dvh" data-collapsed="false" data-menu="closed" data-assistant="closed">
+
+    <div id="overlay" class="fixed inset-0 z-30 bg-ink-950/70"></div>
+
+    <!-- ============ MENU LATERAL ============ -->
+    <aside id="sidebar" aria-label="Navegação principal"
+      class="fixed inset-y-0 left-0 z-40 flex w-[272px] shrink-0 flex-col border-r border-white/8 bg-ink-900 lg:sticky lg:top-0 lg:z-10 lg:h-dvh lg:w-[264px]">
+
+      <div class="nav-brand flex h-16 shrink-0 items-center gap-2.5 px-5">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" class="size-7 shrink-0">
+        <span class="nav-label text-[17px] font-semibold tracking-tight">Stocka</span>
+        <button type="button" id="nav-close" aria-label="Fechar menu"
+          class="ml-auto inline-flex size-10 items-center justify-center rounded-lg text-mist hover:bg-white/5 hover:text-white lg:hidden">
+          <svg class="icon size-5" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 pt-2 pb-4">
+        <ul class="space-y-0.5">
+          <li>
+            <button type="button" class="nav-item" data-nav="Visão geral" title="Visão geral">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>
+              <span class="nav-label">Visão geral</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item cursor-default" aria-disabled="true" title="Assistente Stocka">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-bot-message-square"/></svg>
+              <span class="nav-label">Assistente Stocka</span>
+              <span class="nav-label ml-auto size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-label eyebrow mt-6 mb-2 px-3">Gestão</p>
+        <ul class="space-y-0.5">
+          <li>
+            <button type="button" class="nav-item" data-toggle="nav-financeiro" data-active="true"
+              aria-expanded="true" aria-controls="nav-financeiro" title="Financeiro">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-wallet"/></svg>
+              <span class="nav-label">Financeiro</span>
+              <svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul id="nav-financeiro" class="nav-group mt-0.5 space-y-0.5">
+              <li><button type="button" class="nav-sub" data-nav="Dashboard financeiro" data-home aria-current="page">Dashboard financeiro</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Fluxo de caixa">Fluxo de caixa</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Contas a pagar">Contas a pagar</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Contas a receber">Contas a receber</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Movimentações">Movimentações</button></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-toggle="nav-estoque"
+              aria-expanded="false" aria-controls="nav-estoque" title="Estoque">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-package"/></svg>
+              <span class="nav-label">Estoque</span>
+              <svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul id="nav-estoque" class="nav-group mt-0.5 space-y-0.5" hidden>
+              <li><button type="button" class="nav-sub" data-nav="Dashboard de estoque">Dashboard de estoque</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Produtos">Produtos</button></li>
+              <li><button type="button" class="nav-sub" data-nav="Movimentações de estoque">Movimentações de estoque</button></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="Operações" title="Operações">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>
+              <span class="nav-label">Operações</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="Cadastros" title="Cadastros">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-contact"/></svg>
+              <span class="nav-label">Cadastros</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="Relatórios" title="Relatórios">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-chart-column"/></svg>
+              <span class="nav-label">Relatórios</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-label eyebrow mt-6 mb-2 px-3">Sistema</p>
+        <ul>
+          <li>
+            <button type="button" class="nav-item" data-nav="Configurações" title="Configurações">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-settings"/></svg>
+              <span class="nav-label">Configurações</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-account flex shrink-0 items-center gap-3 border-t border-white/8 px-4 py-4">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-600 text-xs font-semibold text-emerald-300" aria-hidden="true">MC</span>
+        <div class="nav-label min-w-0">
+          <p class="truncate text-sm font-medium">Marina Costa</p>
+          <p class="truncate text-xs text-mist-dim">Empório Vila Verde</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ ÁREA PRINCIPAL ============ -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+      <header class="z-20 border-b border-white/8 bg-ink-950/90 backdrop-blur lg:sticky lg:top-0">
+        <div class="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div class="flex min-w-0 items-start gap-3">
+            <button type="button" id="nav-toggle" aria-label="Abrir ou recolher o menu" aria-controls="sidebar"
+              class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 text-mist hover:border-white/20 hover:text-white">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-panel-left"/></svg>
+            </button>
+            <div class="min-w-0">
+              <h1 class="truncate text-xl font-semibold tracking-tight sm:text-[22px]">Dashboard Financeiro</h1>
+              <p class="mt-0.5 text-sm text-mist">Visão financeira do Empório Vila Verde</p>
+              <p class="mt-1 flex items-center gap-1.5 text-xs text-mist-dim">
+                <svg class="icon size-3.5" aria-hidden="true"><use href="#i-clock"/></svg>
+                Atualizado hoje às 09:42
+              </p>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-3">
+            <label class="relative min-w-0 flex-1 sm:flex-none">
+              <span class="sr-only">Período</span>
+              <svg class="icon pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-mist" aria-hidden="true"><use href="#i-calendar-days"/></svg>
+              <select id="period" class="field w-full cursor-pointer pr-9 pl-9 sm:w-[188px]">
+                <option value="mes">Este mês</option>
+                <option value="tri">Últimos 3 meses</option>
+                <option value="sem">Últimos 6 meses</option>
+                <option value="ano">Este ano</option>
+              </select>
+            </label>
+
+            <button type="button" aria-disabled="true"
+              class="inline-flex h-10 cursor-default shrink-0 items-center gap-2 rounded-lg border border-emerald-400/40 px-3.5 text-sm font-medium text-emerald-300 transition-colors hover:bg-emerald-500/10">
+              <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-bot-message-square"/></svg>
+              Perguntar ao Stocka
+            </button>
+
+            <span class="hidden size-10 shrink-0 items-center justify-center rounded-full bg-ink-600 text-xs font-semibold text-emerald-300 sm:flex" title="Marina Costa — Administradora">
+              <span aria-hidden="true">MC</span><span class="sr-only">Marina Costa, administradora</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-[1480px] flex-1 space-y-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+
+        <!-- Indicadores principais -->
+        <section aria-labelledby="kpi-title">
+          <div class="mb-3 flex items-baseline justify-between gap-3">
+            <h2 id="kpi-title" class="eyebrow">Resultado do período</h2>
+            <p id="period-label" class="text-xs text-mist-dim">Dezembro de 2026</p>
+          </div>
+          <div class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/8 bg-white/8 xl:grid-cols-4">
+
+            <article class="bg-ink-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 text-mist">
+                <h3 class="text-[13px] font-medium">Faturamento total</h3>
+                <svg class="icon size-4 text-mist-dim" aria-hidden="true"><use href="#i-banknote"/></svg>
+              </div>
+              <p id="kpi-revenue" class="mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-[26px] sm:leading-8">R$ 28.450,00</p>
+              <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-dim">
+                <span id="kpi-revenue-delta" class="chip bg-emerald-500/12 text-emerald-300">+5,8%</span>
+                <span data-compare>vs. novembro</span>
+              </p>
+            </article>
+
+            <article class="bg-ink-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 text-mist">
+                <h3 class="text-[13px] font-medium">Despesas totais</h3>
+                <svg class="icon size-4 text-mist-dim" aria-hidden="true"><use href="#i-receipt"/></svg>
+              </div>
+              <p id="kpi-expenses" class="mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-[26px] sm:leading-8">R$ 19.180,00</p>
+              <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-dim">
+                <span id="kpi-expenses-delta" class="chip bg-coral/12 text-coral">+2,8%</span>
+                <span data-compare>vs. novembro</span>
+              </p>
+            </article>
+
+            <article class="bg-ink-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 text-mist">
+                <h3 class="text-[13px] font-medium">Lucro líquido</h3>
+                <svg class="icon size-4 text-mist-dim" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg>
+              </div>
+              <p id="kpi-profit" class="mt-3 text-xl font-semibold tracking-tight text-emerald-300 tabular-nums sm:text-[26px] sm:leading-8">R$ 9.270,00</p>
+              <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-dim">
+                <span id="kpi-profit-delta" class="chip bg-emerald-500/12 text-emerald-300">+12,4%</span>
+                <span id="kpi-margin">Margem de 32,6%</span>
+              </p>
+            </article>
+
+            <article class="bg-ink-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 text-mist">
+                <h3 class="text-[13px] font-medium">Capital em estoque</h3>
+                <svg class="icon size-4 text-mist-dim" aria-hidden="true"><use href="#i-boxes"/></svg>
+              </div>
+              <p id="kpi-stock" class="mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-[26px] sm:leading-8">R$ 34.820,00</p>
+              <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-dim">
+                <span id="kpi-stock-delta" class="chip bg-white/6 text-mist">+2,6%</span>
+                <span>Investido em 412 itens</span>
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Desempenho + fluxo -->
+        <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+
+          <section class="card flex flex-col p-4 sm:p-6" aria-labelledby="chart-title">
+            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <div>
+                <h2 id="chart-title" class="text-base font-semibold">Receitas e despesas</h2>
+                <p id="chart-subtitle" class="mt-1 text-sm text-mist">Evolução mensal, com dezembro em destaque.</p>
+              </div>
+              <ul class="flex items-center gap-4 text-xs text-mist">
+                <li class="flex items-center gap-2"><span class="size-2.5 rounded-xs bg-emerald-400"></span>Receitas</li>
+                <li class="flex items-center gap-2"><span class="size-2.5 rounded-xs bg-ink-400"></span>Despesas</li>
+              </ul>
+            </div>
+            <div id="chart" class="relative mt-5 h-[230px] sm:h-[300px] xl:h-auto xl:min-h-[300px] xl:flex-1">
+              <div id="chart-canvas" class="absolute inset-0 overflow-hidden"></div>
+              <div id="chart-tooltip" role="status"
+                class="pointer-events-none absolute top-0 left-0 z-10 hidden w-[184px] rounded-lg border border-white/10 bg-ink-950 p-3 text-xs shadow-lg shadow-black/30"></div>
+            </div>
+          </section>
+
+          <section class="card flex flex-col p-4 sm:p-6" aria-labelledby="flow-title">
+            <h2 id="flow-title" class="text-base font-semibold">Fluxo financeiro</h2>
+            <p class="mt-1 text-sm text-mist">De onde o dinheiro veio e para onde foi.</p>
+
+            <div class="mt-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="flex items-center gap-2 text-[13px] font-medium text-mist">
+                  <svg class="icon size-4 text-emerald-400" aria-hidden="true"><use href="#i-arrow-down-left"/></svg>Entradas
+                </h3>
+                <p id="flow-in" class="text-sm font-semibold tabular-nums">R$ 28.450,00</p>
+              </div>
+              <ul id="flow-in-list" class="mt-3 space-y-2.5"></ul>
+            </div>
+
+            <div class="mt-5 border-t border-white/8 pt-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="flex items-center gap-2 text-[13px] font-medium text-mist">
+                  <svg class="icon size-4 text-ink-400" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>Saídas
+                </h3>
+                <p id="flow-out" class="text-sm font-semibold tabular-nums">R$ 19.180,00</p>
+              </div>
+              <ul id="flow-out-list" class="mt-3 space-y-2.5"></ul>
+            </div>
+
+            <div class="mt-5 rounded-lg bg-ink-900 px-4 py-3.5 xl:mt-auto">
+              <div class="flex items-baseline justify-between gap-3">
+                <p class="text-[13px] font-medium text-mist">Saldo do período</p>
+                <p id="flow-balance" class="text-lg font-semibold tracking-tight whitespace-nowrap text-emerald-300 tabular-nums">+ R$ 9.270,00</p>
+              </div>
+              <p id="flow-balance-note" class="mt-1 text-right text-xs text-mist-dim">Sobraram R$ 0,33 de cada R$ 1 recebido</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Movimentações + contas -->
+        <div class="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_380px]">
+
+          <section class="card min-w-0" aria-labelledby="tx-title">
+            <div class="flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 id="tx-title" class="text-base font-semibold">Últimas movimentações</h2>
+                <p id="tx-count" class="mt-1 text-sm text-mist">12 lançamentos em dezembro</p>
+              </div>
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <label class="relative">
+                  <span class="sr-only">Pesquisar movimentações</span>
+                  <svg class="icon pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-mist-dim" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="tx-search" type="search" placeholder="Pesquisar movimentações" autocomplete="off"
+                    class="field w-full pr-3 pl-9 sm:w-[260px]">
+                </label>
+                <div class="inline-flex self-start rounded-lg border border-white/10 bg-ink-900 p-[3px]" role="group" aria-label="Filtrar por tipo">
+                  <button type="button" class="segment" data-tx-filter="todas" aria-pressed="true">Todas</button>
+                  <button type="button" class="segment" data-tx-filter="receita" aria-pressed="false">Receitas</button>
+                  <button type="button" class="segment" data-tx-filter="despesa" aria-pressed="false">Despesas</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabela (tablet e desktop) -->
+            <div class="hidden overflow-x-auto md:block">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="border-y border-white/8 text-xs text-mist-dim">
+                    <th scope="col" class="py-2.5 pr-3 pl-6 font-medium">Descrição</th>
+                    <th scope="col" class="px-3 py-2.5 font-medium">Categoria</th>
+                    <th scope="col" class="px-3 py-2.5 font-medium">Data</th>
+                    <th scope="col" class="px-3 py-2.5 font-medium">Tipo</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-medium">Valor</th>
+                    <th scope="col" class="py-2.5 pr-6 pl-3 font-medium">Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-rows"></tbody>
+              </table>
+            </div>
+
+            <!-- Lista (celular) -->
+            <ul id="tx-list" class="border-t border-white/8 md:hidden"></ul>
+
+            <p id="tx-empty" class="hidden border-t border-white/8 px-6 py-10 text-center text-sm text-mist">
+              Nenhuma movimentação encontrada para esta busca.
+            </p>
+
+            <div class="flex items-center justify-between gap-3 border-t border-white/8 px-4 py-3.5 sm:px-6">
+              <p id="tx-summary" class="text-xs text-mist-dim">Exibindo 12 de 12</p>
+              <button type="button" data-nav-link="Movimentações" class="-mr-2 inline-flex h-9 items-center rounded-lg px-2 text-[13px] font-medium text-emerald-300 hover:bg-emerald-500/10">
+                Ver todas as movimentações
+              </button>
+            </div>
+          </section>
+
+          <section class="card flex flex-col p-4 sm:p-6" aria-labelledby="bills-title">
+            <h2 id="bills-title" class="text-base font-semibold">Contas a pagar e receber</h2>
+            <p class="mt-1 text-sm text-mist">Compromissos em aberto hoje.</p>
+
+            <div class="mt-5 md:grid md:grid-cols-2 md:gap-10 2xl:block">
+            <div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-mist">A pagar · 6 contas</p>
+                <p class="mt-1 text-lg font-semibold tracking-tight tabular-nums">R$ 6.940,00</p>
+                <div class="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full" role="img" aria-label="Situação das contas a pagar: 9% atrasado, 34% nos próximos 7 dias, 57% depois">
+                  <span class="bg-coral" style="width: 9.3%"></span>
+                  <span class="bg-sand" style="width: 33.9%"></span>
+                  <span class="bg-ink-500" style="width: 56.8%"></span>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs text-mist">A receber · 5 contas</p>
+                <p class="mt-1 text-lg font-semibold tracking-tight tabular-nums">R$ 9.815,00</p>
+                <div class="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full" role="img" aria-label="Situação das contas a receber: 11% atrasado, 43% nos próximos 7 dias, 46% depois">
+                  <span class="bg-coral" style="width: 11.4%"></span>
+                  <span class="bg-sand" style="width: 42.9%"></span>
+                  <span class="bg-ink-500" style="width: 45.7%"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="bills-status-title" class="mt-5 text-[13px] font-medium text-mist">Situação das contas a pagar</p>
+            <dl id="bills-status" class="mt-2 grid grid-cols-3 gap-2 text-xs"></dl>
+            </div>
+
+            <div class="mt-6 md:mt-0 2xl:mt-6">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-[13px] font-medium text-mist">Próximos vencimentos</h3>
+              <div class="inline-flex rounded-lg border border-white/10 bg-ink-900 p-[3px]" role="tablist" aria-label="Tipo de conta">
+                <button type="button" class="segment" role="tab" data-bills-tab="pagar" aria-selected="true">A pagar</button>
+                <button type="button" class="segment" role="tab" data-bills-tab="receber" aria-selected="false">A receber</button>
+              </div>
+            </div>
+            <ul id="bills-list" class="mt-2 divide-y divide-white/8"></ul>
+            </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="pt-1 pb-20 text-xs text-mist-dim">
+          Stocka · Protótipo acadêmico com dados fictícios. Nenhuma operação real é executada.
+        </footer>
+      </main>
+    </div>
+
+    <!-- ============ ASSISTENTE STOCKA (apenas ilustrativo, sem funcionamento) ============ -->
+    <button type="button" id="assistant-fab" aria-disabled="true" aria-label="Assistente Stocka"
+      class="fixed cursor-default right-4 bottom-4 z-20 inline-flex size-14 items-center justify-center rounded-full bg-emerald-500 text-ink-950 shadow-lg shadow-black/30 transition hover:bg-emerald-400 sm:right-6 sm:bottom-6">
+      <svg class="icon size-6" aria-hidden="true"><use href="#i-bot-message-square"/></svg>
+    </button>
+
+    <aside id="assistant" role="dialog" aria-modal="true" aria-labelledby="assistant-title"
+      class="fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-white/8 bg-ink-900 sm:w-[408px]">
+
+      <div class="flex shrink-0 items-center gap-3 border-b border-white/8 px-5 py-4">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
+          <svg class="icon size-5" aria-hidden="true"><use href="#i-bot-message-square"/></svg>
+        </span>
+        <div class="min-w-0">
+          <h2 id="assistant-title" class="text-[15px] font-semibold">Assistente Stocka</h2>
+          <p class="flex items-center gap-1.5 text-xs text-mist"><span class="status-dot bg-emerald-400"></span>Disponível agora</p>
+        </div>
+        <button type="button" id="assistant-close" aria-label="Fechar assistente" disabled
+          class="cursor-default -mr-2 ml-auto inline-flex size-10 items-center justify-center rounded-lg text-mist hover:bg-white/5 hover:text-white">
+          <svg class="icon size-5" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <p class="flex shrink-0 items-center gap-2.5 border-b border-white/8 bg-ink-800 px-5 py-2.5 text-xs text-mist">
+        <svg class="icon-fill size-4 text-emerald-400" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        A mesma conversa continua no WhatsApp da empresa.
+      </p>
+
+      <div id="chat-log" class="flex-1 space-y-3 overflow-y-auto px-5 py-5">
+        <div class="flex justify-start"><p class="max-w-[85%] rounded-xl rounded-bl-sm bg-ink-700 px-3.5 py-2.5 text-sm leading-relaxed text-white">Olá, Marina. Estou acompanhando o financeiro e o estoque do Empório Vila Verde. O que você quer saber?</p></div>
+        <div class="flex justify-end"><p class="max-w-[85%] rounded-xl rounded-br-sm bg-emerald-500 px-3.5 py-2.5 text-sm leading-relaxed text-ink-950">Qual foi meu faturamento neste mês?</p></div>
+        <div class="flex justify-start"><p class="max-w-[85%] rounded-xl rounded-bl-sm bg-ink-700 px-3.5 py-2.5 text-sm leading-relaxed text-white">Seu faturamento acumulado neste mês foi de R$ 28.450,00.</p></div>
+        <div class="flex justify-end"><p class="max-w-[85%] rounded-xl rounded-br-sm bg-emerald-500 px-3.5 py-2.5 text-sm leading-relaxed text-ink-950">Quais contas preciso pagar esta semana?</p></div>
+        <div class="flex justify-start"><p class="max-w-[85%] rounded-xl rounded-bl-sm bg-ink-700 px-3.5 py-2.5 text-sm leading-relaxed text-white">Você possui 3 compromissos financeiros próximos, totalizando R$ 2.350,00.</p></div>
+      </div>
+
+      <div class="shrink-0 border-t border-white/8 px-5 pt-4 pb-5">
+        <p class="eyebrow mb-2">Perguntas rápidas</p>
+        <div id="chat-suggestions" class="mb-4 flex flex-wrap gap-2">
+          <span class="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-mist">Qual foi meu faturamento neste mês?</span>
+          <span class="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-mist">Quais contas preciso pagar esta semana?</span>
+          <span class="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-mist">Quanto tenho a receber?</span>
+          <span class="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-mist">Como está meu lucro?</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="sr-only" for="chat-input">Mensagem para o assistente</label>
+          <input id="chat-input" type="text" placeholder="Pergunte sobre o seu negócio" disabled
+            class="field cursor-default h-11 min-w-0 flex-1 px-3.5">
+          <button type="button" aria-label="Enviar mensagem" disabled
+            class="inline-flex size-11 shrink-0 cursor-default items-center justify-center rounded-lg bg-emerald-500 text-ink-950">
+            <svg class="icon size-[18px]" aria-hidden="true"><use href="#i-send"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="toast" role="status" aria-live="polite"
+      class="fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-white/10 bg-ink-700 px-4 py-3 text-sm text-white shadow-lg shadow-black/30"></div>
+  </div>
+</body>
+</html>
